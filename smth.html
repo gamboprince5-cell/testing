@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>VetAgency - Compassionate Care</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#2bee4b",
+                        "background-light": "#f6f8f6",
+                        "background-dark": "#102213",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+    .no-scrollbar::-webkit-scrollbar {
+        display: none;
+    }
+    .no-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+    }
+    
+    html {
+        scroll-behavior: smooth;
+    }
+    
+    .mobile-menu {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease-out;
+    }
+    
+    .mobile-menu.open {
+        max-height: 500px;
+    }
+    
+    body {
+        transition: background-color 0.3s ease, color 0.3s ease;
+    }
+</style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-neutral-900 dark:text-neutral-100 antialiased overflow-x-hidden">
+<div class="relative flex min-h-screen w-full flex-col">
+<header class="sticky top-0 z-50 w-full border-b border-neutral-200 bg-white/90 backdrop-blur-md dark:border-neutral-800 dark:bg-background-dark/90">
+<div class="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-3xl">pets</span>
+<span class="text-xl font-bold tracking-tight text-neutral-900 dark:text-white">VetAgency</span>
+</div>
+<nav class="hidden md:flex items-center gap-8">
+<a class="text-sm font-medium hover:text-primary transition-colors text-neutral-900 dark:text-white" href="#services">Services</a>
+<a class="text-sm font-medium hover:text-primary transition-colors text-neutral-900 dark:text-white" href="#team">Team</a>
+<a class="text-sm font-medium hover:text-primary transition-colors text-neutral-900 dark:text-white" href="#testimonials">Testimonials</a>
+<button id="navBookBtn" class="text-sm font-bold text-primary hover:text-green-400 transition-colors">Book Appointment</button>
+</nav>
+<div class="flex items-center gap-4">
+<button id="themeToggle" class="hidden md:flex items-center justify-center rounded-md p-2 text-neutral-900 dark:text-white hover:bg-neutral-100 dark:hover:bg-neutral-800">
+<span id="themeIcon" class="material-symbols-outlined">dark_mode</span>
+</button>
+<button id="mobileMenuButton" class="flex md:hidden items-center justify-center rounded-md p-2 text-neutral-900 dark:text-white hover:bg-neutral-100 dark:hover:bg-neutral-800">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</div>
+<div id="mobileMenu" class="mobile-menu md:hidden bg-white dark:bg-background-dark border-t border-neutral-200 dark:border-neutral-800">
+<div class="flex flex-col p-4 space-y-4">
+<a class="text-sm font-medium hover:text-primary transition-colors text-neutral-900 dark:text-white py-2" href="#services">Services</a>
+<a class="text-sm font-medium hover:text-primary transition-colors text-neutral-900 dark:text-white py-2" href="#team">Team</a>
+<a class="text-sm font-medium hover:text-primary transition-colors text-neutral-900 dark:text-white py-2" href="#testimonials">Testimonials</a>
+<button id="mobileBookBtn" class="text-sm font-bold text-primary hover:text-green-400 transition-colors py-2 text-left">Book Appointment</button>
+<button id="mobileThemeToggle" class="flex items-center justify-start gap-2 text-sm font-medium text-neutral-900 dark:text-white py-2">
+<span id="mobileThemeIcon" class="material-symbols-outlined">dark_mode</span>
+Toggle Theme
+</button>
+</div>
+</div>
+</header>
+<main class="flex-grow">
+<section class="relative overflow-hidden py-12 sm:py-20 lg:py-24">
+<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+<div class="flex flex-col-reverse gap-12 lg:flex-row lg:items-center">
+<div class="flex flex-1 flex-col gap-6 lg:gap-8">
+<div class="flex flex-col gap-4">
+<h1 class="text-4xl font-extrabold tracking-tight text-neutral-900 dark:text-white sm:text-5xl lg:text-6xl">
+                                    Compassionate Care for Your <span class="text-primary relative inline-block">
+                                        Furry Friends
+                                        <svg class="absolute -bottom-2 left-0 w-full h-3 text-primary/30" preserveAspectRatio="none" viewBox="0 0 100 10">
+<path d="M0 5 Q 50 10 100 5" fill="none" stroke="currentColor" stroke-width="8"></path>
+</svg>
+</span>
+</h1>
+<p class="max-w-xl text-lg text-neutral-600 dark:text-neutral-400">
+                                    Top-rated veterinary services in your city. We treat your pets like family with state-of-the-art facilities and a loving touch.
+                                </p>
+</div>
+<div class="mt-4 flex flex-col sm:flex-row gap-4">
+<button id="bookAppointmentBtn" class="px-6 py-3 bg-primary hover:bg-green-400 text-neutral-900 font-bold rounded-lg transition-colors duration-300">
+                                Book Now
+                            </button>
+<button id="learnMoreBtn" class="px-6 py-3 border-2 border-primary text-primary hover:bg-primary hover:text-neutral-900 font-bold rounded-lg transition-colors duration-300">
+                                Learn More
+                            </button>
+</div>
+<div class="mt-4 flex items-center gap-4 text-sm text-neutral-500 dark:text-neutral-400">
+<div class="flex -space-x-2">
+<div class="h-8 w-8 rounded-full bg-neutral-200 ring-2 ring-white dark:ring-background-dark bg-cover bg-center" data-alt="Portrait of a smiling woman" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBMMCXfTq3_9_vTYuVm6KuMyPNlKSqtTIdqvCZeLwhJJZynQELcgq2gkyuQM3GH0so3VB8kbahdW1z6QVSBZbpRlfN4uaMuDVPdkAJHm7sKYIsLbp_IXSP9aWF9epY3Y7dP9mQgSyp7insuUhbNM3bwFgyv_Z3epN2-tJUXoWv8XjPuKY4u79Bye2uV7kCUKDvfw1v-XH704vv-DruN2MaaE6JK8poNX-DIMsZlsmzgihSeXzkH-UEWhT5Gx79AOJRVtShDiji82HoG');"></div>
+<div class="h-8 w-8 rounded-full bg-neutral-200 ring-2 ring-white dark:ring-background-dark bg-cover bg-center" data-alt="Portrait of a smiling man" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDfz4LN2biCpgusQBzxoCYPpJmk0Op4DzmWOaggcc80JehRE1taxMjI30IX7ayxtfEs2g_vtZ9daWGajZItrs3KrQVTTktKGAf-Oczb86J10dty4FOYothh7P-EuFfN8ACiEPPAhbG6qD7EGYlHdKSH-IGXLjSg2_3gpgnbmXLjFTQOSMoxVeKHLSyXJynnCIkE4zsSyuUhDkyTqR5kZrxv6u46EKC-onYfHaTTe-__1NFmbX8iKEAKszL3DnM3BYQpedXY0CP4cIfr');"></div>
+<div class="h-8 w-8 rounded-full bg-neutral-200 ring-2 ring-white dark:ring-background-dark bg-cover bg-center" data-alt="Portrait of a man with glasses" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBoXZ6HNkykxzCoQAqIEL88MPo-E4Eb0B5rQKx25vb91LC1FsGv-Ykw1t0t152V4pdyfemljWWEUso1A5DYxSqR7QX6-i60amYNOidI4bvPtiuDaJhiXCvY9o-wPGCo6tPyTOld27K32R3SJzfiF21fFoPQL_q6xtIZvLWPAie27v_K0BJ4gzp0GHcHT7p44CNNFl4DlK34TG0QnSKJJq2JETSmHp4oa05SGEv7iNUZVppn06bOtunGX0XM1mGoJe4wFcPH69qgk8oN');"></div>
+</div>
+<p>Trusted by 5,000+ pet parents</p>
+</div>
+</div>
+<div class="flex-1 lg:h-auto">
+<div class="relative aspect-square w-full overflow-hidden rounded-2xl bg-neutral-100 lg:aspect-[4/3]">
+<div class="absolute inset-0 bg-gradient-to-tr from-black/10 to-transparent"></div>
+<div class="h-full w-full bg-cover bg-center object-cover transition-transform duration-700 hover:scale-105" data-alt="Veterinarian smiling while hugging a happy golden retriever dog" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBBqnGI5bivQo1FnsRS__vJ3m657IHRz3weG2x6BC1F1pLX2oLJ1W_KBobnrf9zVg8vIckm84nOJmtIf2tZRVUWg4CvKzDb7qXn54h008S3Q2P8lxdNtZtBk3FQJrnNxJfFxsNF8JUX6z2D4JlsegeUhKRcLCfKsf-ATRfHmaopr1BDvKHpA0s_YqxMLrj8Ag6zwndNSJct7pWsZgc5u7UNmMm-JYTXiVNDYY0BW3G_jcCzqvmPpxl-HwpARIk7Mnh4d9TL5ED3REg1');">
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="border-y border-neutral-100 bg-white py-12 dark:border-neutral-800 dark:bg-neutral-900/50">
+<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+<div class="grid grid-cols-1 gap-8 sm:grid-cols-3 text-center sm:text-left">
+<div class="flex flex-col gap-1 p-4">
+<span class="text-4xl font-extrabold text-neutral-900 dark:text-white">5,000+</span>
+<span class="text-lg font-medium text-primary">Happy Pets</span>
+<p class="text-sm text-neutral-500 dark:text-neutral-400">Treated with love and care every single year.</p>
+</div>
+<div class="flex flex-col gap-1 p-4 border-l-0 sm:border-l border-neutral-100 dark:border-neutral-800">
+<span class="text-4xl font-extrabold text-neutral-900 dark:text-white">15+</span>
+<span class="text-lg font-medium text-primary">Years Experience</span>
+<p class="text-sm text-neutral-500 dark:text-neutral-400">Serving our local community with dedication.</p>
+</div>
+<div class="flex flex-col gap-1 p-4 border-l-0 sm:border-l border-neutral-100 dark:border-neutral-800">
+<span class="text-4xl font-extrabold text-neutral-900 dark:text-white">24/7</span>
+<span class="text-lg font-medium text-primary">Emergency Care</span>
+<p class="text-sm text-neutral-500 dark:text-neutral-400">Always here when you need us the most.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="services" class="py-16 sm:py-24">
+<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+<div class="mb-12 md:text-center max-w-3xl mx-auto">
+<h2 class="text-3xl font-bold tracking-tight text-neutral-900 dark:text-white sm:text-4xl">Comprehensive Veterinary Care</h2>
+<p class="mt-4 text-lg text-neutral-600 dark:text-neutral-400">We offer a wide range of services to ensure your pet stays happy and healthy throughout their life.</p>
+</div>
+<div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+<div class="group flex flex-col gap-4 rounded-xl border border-neutral-200 bg-white p-6 shadow-sm transition-all hover:border-primary/50 hover:shadow-md dark:border-neutral-800 dark:bg-neutral-900">
+<div class="flex h-12 w-12 items-center justify-center rounded-lg bg-primary/10 text-primary group-hover:bg-primary group-hover:text-neutral-900 transition-colors">
+<span class="material-symbols-outlined text-3xl">monitor_heart</span>
+</div>
+<div>
+<h3 class="text-lg font-bold text-neutral-900 dark:text-white">Wellness Exams</h3>
+<p class="mt-2 text-sm text-neutral-500 dark:text-neutral-400">Regular comprehensive checkups to keep your pet healthy and detect issues early.</p>
+</div>
+</div>
+<div class="group flex flex-col gap-4 rounded-xl border border-neutral-200 bg-white p-6 shadow-sm transition-all hover:border-primary/50 hover:shadow-md dark:border-neutral-800 dark:bg-neutral-900">
+<div class="flex h-12 w-12 items-center justify-center rounded-lg bg-primary/10 text-primary group-hover:bg-primary group-hover:text-neutral-900 transition-colors">
+<span class="material-symbols-outlined text-3xl">vaccines</span>
+</div>
+<div>
+<h3 class="text-lg font-bold text-neutral-900 dark:text-white">Vaccinations</h3>
+<p class="mt-2 text-sm text-neutral-500 dark:text-neutral-400">Essential core and non-core protection against common and dangerous diseases.</p>
+</div>
+</div>
+<div class="group flex flex-col gap-4 rounded-xl border border-neutral-200 bg-white p-6 shadow-sm transition-all hover:border-primary/50 hover:shadow-md dark:border-neutral-800 dark:bg-neutral-900">
+<div class="flex h-12 w-12 items-center justify-center rounded-lg bg-primary/10 text-primary group-hover:bg-primary group-hover:text-neutral-900 transition-colors">
+<span class="material-symbols-outlined text-3xl">medical_services</span>
+</div>
+<div>
+<h3 class="text-lg font-bold text-neutral-900 dark:text-white">Surgery</h3>
+<p class="mt-2 text-sm text-neutral-500 dark:text-neutral-400">State-of-the-art sterile surgical suites for routine and complex procedures.</p>
+</div>
+</div>
+<div class="group flex flex-col gap-4 rounded-xl border border-neutral-200 bg-white p-6 shadow-sm transition-all hover:border-primary/50 hover:shadow-md dark:border-neutral-800 dark:bg-neutral-900">
+<div class="flex h-12 w-12 items-center justify-center rounded-lg bg-primary/10 text-primary group-hover:bg-primary group-hover:text-neutral-900 transition-colors">
+<span class="material-symbols-outlined text-3xl">biotech</span>
+</div>
+<div>
+<h3 class="text-lg font-bold text-neutral-900 dark:text-white">Diagnostics</h3>
+<p class="mt-2 text-sm text-neutral-500 dark:text-neutral-400">Advanced in-house laboratory and digital imaging for accurate and fast diagnosis.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="team" class="py-16 sm:py-24 bg-white dark:bg-neutral-900/50">
+<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+<div class="mb-12 text-center">
+<h2 class="text-3xl font-bold tracking-tight text-neutral-900 dark:text-white">Meet Our Expert Team</h2>
+<p class="mt-4 text-lg text-neutral-600 dark:text-neutral-400">Our compassionate veterinary professionals are here for your pets.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<div class="text-center">
+<div class="h-48 w-48 mx-auto rounded-full bg-cover bg-center mb-4" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuB52eego_8w1lmQM9xGP5bH08jsK2Om6SPUthSTZc7peG1a8DEUNwUglKupNgCivLnUUIq1gaLPpvCdmUyrGuxOcw6bCToXpuD2VPsiXHCng8mcWC4IjORLL68GsAEs5hOC9diNNzUiVgP3NBV6ryjaqQOIzfYUuxuO8TQcRcD-W2pSFbswlTzQGPAmf_xVpfd9NMiKwZTDygzM5Ka0rLIFk7pf9yW1Zcm6UrgVEC9HjAcJOl895KjxujcD9Z_dZ1Yva4sOlAW2hBks');"></div>
+<h3 class="text-xl font-bold text-neutral-900 dark:text-white">Dr. Jane Smith</h3>
+<p class="text-primary font-medium">Chief Veterinarian</p>
+<p class="mt-2 text-neutral-600 dark:text-neutral-400">15+ years of experience</p>
+</div>
+<div class="text-center">
+<div class="h-48 w-48 mx-auto rounded-full bg-cover bg-center mb-4" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBUcQD-lUPKa7ghpw-f0GDMc1zgCnJh47Msnyb3R6Vm_6mszGEkcLQHqD1Y2dtredHNVvHIpOR_or9NUgRo90sWWCsQzBBJvi-EzWAUbRG1gJRizmzB-SIAl_DgyPA03LXiijdODTE_ZwEGoAxPDlFjeD1KstAftsilVKas1GzzwdxOmhnle_P05bHnM-LpPEFsPiH0-aJNbV_qZId-DXHiahHUZhbZJKLttOY8XSDKNkwcJ7Z3uA0skASWVFLHrRq-SRQUqqIfqk11');"></div>
+<h3 class="text-xl font-bold text-neutral-900 dark:text-white">Dr. John Doe</h3>
+<p class="text-primary font-medium">Veterinary Surgeon</p>
+<p class="mt-2 text-neutral-600 dark:text-neutral-400">Board Certified Surgeon</p>
+</div>
+<div class="text-center">
+<div class="h-48 w-48 mx-auto rounded-full bg-cover bg-center mb-4" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCI5qVFqe-ZsbIHlKzhx661BESAoitNmFRtEDtoZK_eNbq0h5U5S-zrbiJ-PriaGg67QRgxKOE3U6qRgyJIktIZppC2qh1WWRGfXyEwIwE5xJzi-RJ6rYG1a94ouUU2MHILKUeARwmUt6vmtI2jVdgJbSOm3c7oTRfK7MFsChhjsbdu2EaDrlmXJb-XKSf-Nmjgeo9_JStH1DSxKdJnNRA7zukFOQm1v9Zk_14GbT6P0fpcXsxOJYBTxt9AzkGfvJKB5zfZP4Mo4QvP');"></div>
+<h3 class="text-xl font-bold text-neutral-900 dark:text-white">Sarah Jones</h3>
+<p class="text-primary font-medium">Lead Vet Tech</p>
+<p class="mt-2 text-neutral-600 dark:text-neutral-400">Pet Nutrition Expert</p>
+</div>
+</div>
+<div class="mt-8 text-center">
+<button id="meetTeamBtn" class="px-6 py-3 border-2 border-primary text-primary hover:bg-primary hover:text-neutral-900 font-bold rounded-lg transition-colors duration-300">
+View Full Team
+</button>
+</div>
+</div>
+</section>
+
+<section id="testimonials" class="bg-white py-16 dark:bg-neutral-900/50">
+<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+<div class="mb-12 text-center">
+<h2 class="text-3xl font-bold tracking-tight text-neutral-900 dark:text-white">Happy Tails &amp; Happy Parents</h2>
+</div>
+<div class="grid gap-8 md:grid-cols-3">
+<div class="flex flex-col justify-between rounded-2xl bg-background-light p-8 dark:bg-neutral-800">
+<div>
+<div class="flex gap-1 text-yellow-400">
+<span class="material-symbols-outlined fill-current text-sm">star</span>
+<span class="material-symbols-outlined fill-current text-sm">star</span>
+<span class="material-symbols-outlined fill-current text-sm">star</span>
+<span class="material-symbols-outlined fill-current text-sm">star</span>
+<span class="material-symbols-outlined fill-current text-sm">star</span>
+</div>
+<p class="mt-4 text-neutral-600 dark:text-neutral-300">"The best vet clinic we've ever been to! They treated my cat Luna with such gentleness. The staff is incredibly knowledgeable."</p>
+</div>
+<div class="mt-6 flex items-center gap-4">
+<div class="h-10 w-10 rounded-full bg-cover bg-center" data-alt="Portrait of Sarah Jenkins" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDKQhNttoPF7_9FMRjDmeKdzWSIeh9G6KYULPkAk3xbC_3DmkPgXIJscUnk6ozCwPTzR9Igi9lbZ_fuAhcEHL2Wld-B-oGQN-cfBo3F1ufJx-IZI-CHVbXVZPXGUSkhwqIep79AD_zljiO12F_qo-5yZFk6-Z3w5ZXMDKE5G5hoaIIBEp5IKETK41i07aYI4EBfQVnfB91GxEFSZ1zVf_DRXFjeVXFDj11w8whlae8EVL2Qbrh0iD-PfFslf5B4IZryb3c9n9LlUjI1');"></div>
+<div>
+<p class="text-sm font-bold text-neutral-900 dark:text-white">Sarah Jenkins</p>
+<p class="text-xs text-neutral-500">Cat Mom</p>
+</div>
+</div>
+</div>
+<div class="flex flex-col justify-between rounded-2xl bg-background-light p-8 dark:bg-neutral-800">
+<div>
+<div class="flex gap-1 text-yellow-400">
+<span class="material-symbols-outlined fill-current text-sm">star</span>
+<span class="material-symbols-outlined fill-current text-sm">star</span>
+<span class="material-symbols-outlined fill-current text-sm">star</span>
+<span class="material-symbols-outlined fill-current text-sm">star</span>
+<span class="material-symbols-outlined fill-current text-sm">star</span>
+</div>
+<p class="mt-4 text-neutral-600 dark:text-neutral-300">"Dr. Smith is amazing. He explained everything clearly during our dog's surgery. I felt so relieved knowing Max was in good hands."</p>
+</div>
+<div class="mt-6 flex items-center gap-4">
+<div class="h-10 w-10 rounded-full bg-cover bg-center" data-alt="Portrait of Mike Ross" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCOS0M0YqRGHvXbkda7tWtaBvalBw4lBXECNlN0mYc1QS5fV6Hickl02U8uP_ue1GtPuF4ylKbC5Rh7XH7YOs_UicJ1vk_e445wIb0o52R-CD2bxSpnB-M31kESZmjviT_V7Dze67MiKtW5241z8lzYisRqfZ1GgPlovbMrfmOMXdbPPWkr1pIiXfXr5aA5qUYPr0fZvX9w3sDCWoSn1mtaA41w88iBZDZVcS6sEf64qKCtDM3bKWNdWiPIZpCbTrvpoc9oU9Mw8KSY');"></div>
+<div>
+<p class="text-sm font-bold text-neutral-900 dark:text-white">Mike Ross</p>
+<p class="text-xs text-neutral-500">Dog Dad</p>
+</div>
+</div>
+</div>
+<div class="flex flex-col justify-between rounded-2xl bg-background-light p-8 dark:bg-neutral-800">
+<div>
+<div class="flex gap-1 text-yellow-400">
+<span class="material-symbols-outlined fill-current text-sm">star</span>
+<span class="material-symbols-outlined fill-current text-sm">star</span>
+<span class="material-symbols-outlined fill-current text-sm">star</span>
+<span class="material-symbols-outlined fill-current text-sm">star</span>
+<span class="material-symbols-outlined fill-current text-sm">star</span>
+</div>
+<p class="mt-4 text-neutral-600 dark:text-neutral-300">"Scheduling is a breeze and the facility is spotless. I love that they have separate waiting areas for cats and dogs."</p>
+</div>
+<div class="mt-6 flex items-center gap-4">
+<div class="h-10 w-10 rounded-full bg-cover bg-center" data-alt="Portrait of Emily Chen" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAsSkpHHafFSRpVQB_woVcSbU8aM-hJzpM_20pCwndPELHrncPFvo4uKZeB2KrwzioRnS_cLNYPF8HHlQfn0KDkvZ5nQ1YfCwRPnkO14Enag1sJZbIG-a-TTm4wDXl9ah40Ipg2rZsR10HRBLbQKSS4vI-dufxaX9rdToV2PnZ5SjX-darC9euY62dumok7YHrUQn3a-SzkmuN-CiDtXiYZTQvH2AkZPPFX6DMTmij2e3WdJ2Y-S5WZ-LxNepd8EXjA6po4OJwNxU4Q');"></div>
+<div>
+<p class="text-sm font-bold text-neutral-900 dark:text-white">Emily Chen</p>
+<p class="text-xs text-neutral-500">Rabbit Owner</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="appointment" class="relative py-20 bg-neutral-900 text-white overflow-hidden">
+<div class="absolute inset-0 opacity-20 bg-[url('https://www.transparenttextures.com/patterns/paw-prints.png')]"></div>
+<div class="relative mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
+<h2 class="text-3xl font-bold tracking-tight sm:text-4xl">Ready to give your pet the best care?</h2>
+<p class="mt-4 text-lg text-neutral-300">Book an appointment today and join our family of happy pets and satisfied owners.</p>
+<div class="mt-8 flex flex-col sm:flex-row gap-4 justify-center">
+<button id="ctaBookBtn" class="px-8 py-4 bg-primary hover:bg-green-400 text-neutral-900 font-bold rounded-lg text-lg transition-colors duration-300">
+Book Appointment Now
+</button>
+<button id="callUsBtn" class="px-8 py-4 bg-transparent border-2 border-white hover:bg-white/10 text-white font-bold rounded-lg text-lg transition-colors duration-300">
+<span class="material-symbols-outlined align-middle mr-2">call</span>
+Call Us Now
+</button>
+</div>
+</div>
+</section>
+
+<section id="contact" class="py-16 bg-white dark:bg-neutral-900/50">
+<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+<div class="mb-12 text-center">
+<h2 class="text-3xl font-bold tracking-tight text-neutral-900 dark:text-white">Visit Our Clinic</h2>
+<p class="mt-4 text-lg text-neutral-600 dark:text-neutral-400">We're here to help your furry friends</p>
+</div>
+<div class="max-w-md mx-auto text-center">
+<div class="mb-6">
+<h3 class="text-xl font-bold text-neutral-900 dark:text-white mb-2">VetAgency Clinic</h3>
+<p class="text-neutral-600 dark:text-neutral-400">123 Pet Street, Animal City</p>
+<p class="text-neutral-600 dark:text-neutral-400">Phone: (555) 123-4567</p>
+</div>
+<div class="mt-4">
+<button id="getDirectionsBtn" class="px-6 py-3 bg-primary hover:bg-green-400 text-neutral-900 font-bold rounded-lg transition-colors duration-300 flex items-center gap-2 mx-auto">
+<span class="material-symbols-outlined">directions</span>
+Get Directions
+</button>
+</div>
+</div>
+</div>
+</section>
+</main>
+<footer class="border-t border-neutral-200 bg-white py-12 dark:border-neutral-800 dark:bg-background-dark">
+<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+<div class="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
+<div class="flex flex-col gap-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-2xl">pets</span>
+<span class="text-lg font-bold text-neutral-900 dark:text-white">VetAgency</span>
+</div>
+<p class="text-sm text-neutral-500 dark:text-neutral-400">Compassionate veterinary care for your beloved pets. We treat them like family.</p>
+</div>
+<div>
+<h3 class="font-bold text-neutral-900 dark:text-white">Quick Links</h3>
+<ul class="mt-4 space-y-2 text-sm text-neutral-600 dark:text-neutral-400">
+<li><a class="hover:text-primary" href="#services">Our Services</a></li>
+<li><a class="hover:text-primary" href="#team">Meet the Team</a></li>
+<li><a class="hover:text-primary" href="#testimonials">Testimonials</a></li>
+<li><button id="footerBookBtn" class="hover:text-primary text-left">Book Appointment</button></li>
+</ul>
+</div>
+<div>
+<h3 class="font-bold text-neutral-900 dark:text-white">Contact</h3>
+<ul class="mt-4 space-y-2 text-sm text-neutral-600 dark:text-neutral-400">
+<li class="flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">location_on</span>
+                                123 Pet Street, Animal City
+                            </li>
+<li class="flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">phone</span>
+                                (555) 123-4567
+                            </li>
+<li class="flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">mail</span>
+                                hello@vetagency.com
+                            </li>
+</ul>
+</div>
+<div>
+<h3 class="font-bold text-neutral-900 dark:text-white">Hours</h3>
+<ul class="mt-4 space-y-2 text-sm text-neutral-600 dark:text-neutral-400">
+<li class="flex justify-between">
+<span>Mon - Fri:</span>
+<span>8:00 AM - 7:00 PM</span>
+</li>
+<li class="flex justify-between">
+<span>Saturday:</span>
+<span>9:00 AM - 5:00 PM</span>
+</li>
+<li class="flex justify-between">
+<span>Sunday:</span>
+<span class="text-primary">Emergency Only</span>
+</li>
+</ul>
+</div>
+</div>
+<div class="mt-12 border-t border-neutral-100 pt-8 text-center text-sm text-neutral-500 dark:border-neutral-800 dark:text-neutral-400">
+<p>© 2023 VetAgency. All rights reserved.</p>
+</div>
+</div>
+</footer>
+</div>
+
+<!-- Appointment Modal -->
+<div id="appointmentModal" class="fixed inset-0 z-50 hidden overflow-y-auto">
+<div class="flex min-h-full items-center justify-center p-4">
+<div class="fixed inset-0 bg-black bg-opacity-50 transition-opacity"></div>
+<div class="relative bg-white dark:bg-neutral-900 rounded-lg shadow-xl max-w-md w-full p-6">
+<div class="flex justify-between items-center mb-4">
+<h3 class="text-lg font-bold text-neutral-900 dark:text-white">Book Appointment</h3>
+<button id="closeModal" class="text-neutral-500 hover:text-neutral-700 dark:text-neutral-400 dark:hover:text-neutral-200">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<form id="appointmentForm" class="space-y-4">
+<div>
+<label class="block text-sm font-medium text-neutral-700 dark:text-neutral-300 mb-1">Your Name</label>
+<input type="text" required class="w-full px-3 py-2
